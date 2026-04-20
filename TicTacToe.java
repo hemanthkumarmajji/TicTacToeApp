@@ -1,9 +1,10 @@
 import java.util.Random;
+import java.util.Scanner; // <-- We added Scanner here!
 
 /**
  * TicTacToe
- * UC2 performs a random toss to decide who plays first and assigns
- * symbols (X or O) to the human and computer accordingly.
+ * UC3 reads a slot number (1-9) entered by the user. This use case
+ * focuses only on input handling without validation.
  */
 public class TicTacToe {
 
@@ -16,43 +17,53 @@ public class TicTacToe {
     static char[][] board = new char[3][3];
 
     /**
-     * Entry point of the program. Executes the toss logic and displays
-     * the result of turn and symbol assignment.
+     * Entry point of the program.
      */
     public static void main(String[] args) {
-        // From UC1: Show the empty board
+        // --- UC1: Show the empty board ---
         initializeBoard();
         printBoard();
         
-        // From UC2: Do the coin toss
+        // --- UC2: Do the coin toss ---
         tossAndAssignSymbols();
         displayTossResult();
+
+        // --- UC3: Accept User Slot Input ---
+        // The program will pause here and wait for you to type a number!
+        int slot = getUserSlot();
+        System.out.println("Slot entered: " + slot);
     }
 
+    // --- UC3 Method Below ---
     /**
-     * Uses random logic to decide the first player and assigns symbols
-     * based on the toss outcome. This method initializes the game state.
+     * Reads an integer slot value from the user.
+     * Input: Scanner object
+     * Output: Slot number (1-9)
+     * Hint: Validation will be added in later use cases.
      */
+    static int getUserSlot() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter a slot number (1-9): ");
+        int slot = scanner.nextInt(); // This grabs the number you type
+        return slot;
+    }
+
+    // --- UC2 Methods Below ---
     static void tossAndAssignSymbols() {
         Random random = new Random();
-        // Generates either a 0 or a 1 (like heads or tails)
         int toss = random.nextInt(2); 
 
         if (toss == 0) {
-            isHumanTurn = true; // Human won the toss
+            isHumanTurn = true; 
             humanSymbol = 'X';
             computerSymbol = 'O';
         } else {
-            isHumanTurn = false; // Computer won the toss
+            isHumanTurn = false; 
             computerSymbol = 'X';
             humanSymbol = 'O';
         }
     }
 
-    /**
-     * Displays the toss result, indicating who plays first and which
-     * symbol is assigned to each player.
-     */
     static void displayTossResult() {
         if (isHumanTurn) {
             System.out.println("Human won the toss! Human plays first.");
