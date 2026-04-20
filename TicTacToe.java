@@ -3,8 +3,8 @@ import java.util.Scanner;
 
 /**
  * TicTacToe
- * UC4 converts a user-entered slot number (1-9) into corresponding
- * row and column indices of a 2D array.
+ * UC5 validates whether a move is inside the board boundaries
+ * and whether the selected cell is empty.
  */
 public class TicTacToe {
 
@@ -14,8 +14,8 @@ public class TicTacToe {
     static char[][] board = new char[3][3];
 
     /**
-     * Entry point of the program. Demonstrates slot-to-index conversion
-     * using a sample slot value from the user.
+     * Entry point of the program. Tests the validation logic
+     * using the row and column values converted from the user's slot.
      */
     public static void main(String[] args) {
         initializeBoard();
@@ -27,29 +27,39 @@ public class TicTacToe {
         int slot = getUserSlot();
         System.out.println("Slot entered: " + slot);
         
-        // --- UC4: Test the math conversion ---
-        System.out.println("Row: " + getRowFromSlot(slot));
-        System.out.println("Column: " + getColFromSlot(slot));
+        int row = getRowFromSlot(slot);
+        int col = getColFromSlot(slot);
+        System.out.println("Row: " + row);
+        System.out.println("Column: " + col);
+        
+        // --- UC5: Test if the move is valid ---
+        System.out.println("Is move valid? " + isValidMove(row, col));
+    }
+
+    // --- UC5 Method Below ---
+    /**
+     * Checks if the given row and column are within bounds
+     * and if the target cell is empty.
+     * Input: Row, Column
+     * Output: true if valid, false otherwise.
+     */
+    static boolean isValidMove(int row, int col) {
+        // 1. Check boundaries (0 to 2)
+        if (row >= 0 && row <= 2 && col >= 0 && col <= 2) {
+            // 2. Check if the cell is empty
+            if (board[row][col] == '-') {
+                return true;
+            }
+        }
+        return false; // If either condition fails, the move is invalid
     }
 
     // --- UC4 Methods Below ---
-    /**
-     * Converts slot number into row index using zero-based indexing.
-     * Input: Slot number (1-9)
-     * Output: Row index (0-2)
-     */
     static int getRowFromSlot(int slot) {
-        // Subtract 1 to make it 0-based, then divide by 3
         return (slot - 1) / 3;
     }
 
-    /**
-     * Converts slot number into column index using modulo operation.
-     * Input: Slot number (1-9)
-     * Output: Column index (0-2)
-     */
     static int getColFromSlot(int slot) {
-        // Subtract 1 to make it 0-based, then find the remainder
         return (slot - 1) % 3;
     }
 
