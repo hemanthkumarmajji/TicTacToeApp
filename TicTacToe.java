@@ -1,50 +1,63 @@
 import java.util.Random;
-import java.util.Scanner; // <-- We added Scanner here!
+import java.util.Scanner;
 
 /**
  * TicTacToe
- * UC3 reads a slot number (1-9) entered by the user. This use case
- * focuses only on input handling without validation.
+ * UC4 converts a user-entered slot number (1-9) into corresponding
+ * row and column indices of a 2D array.
  */
 public class TicTacToe {
 
-    // --- UC2 Variables ---
     static boolean isHumanTurn;
     static char humanSymbol;
     static char computerSymbol;
-
-    // --- UC1 Variables ---
     static char[][] board = new char[3][3];
 
     /**
-     * Entry point of the program.
+     * Entry point of the program. Demonstrates slot-to-index conversion
+     * using a sample slot value from the user.
      */
     public static void main(String[] args) {
-        // --- UC1: Show the empty board ---
         initializeBoard();
         printBoard();
         
-        // --- UC2: Do the coin toss ---
         tossAndAssignSymbols();
         displayTossResult();
 
-        // --- UC3: Accept User Slot Input ---
-        // The program will pause here and wait for you to type a number!
         int slot = getUserSlot();
         System.out.println("Slot entered: " + slot);
+        
+        // --- UC4: Test the math conversion ---
+        System.out.println("Row: " + getRowFromSlot(slot));
+        System.out.println("Column: " + getColFromSlot(slot));
+    }
+
+    // --- UC4 Methods Below ---
+    /**
+     * Converts slot number into row index using zero-based indexing.
+     * Input: Slot number (1-9)
+     * Output: Row index (0-2)
+     */
+    static int getRowFromSlot(int slot) {
+        // Subtract 1 to make it 0-based, then divide by 3
+        return (slot - 1) / 3;
+    }
+
+    /**
+     * Converts slot number into column index using modulo operation.
+     * Input: Slot number (1-9)
+     * Output: Column index (0-2)
+     */
+    static int getColFromSlot(int slot) {
+        // Subtract 1 to make it 0-based, then find the remainder
+        return (slot - 1) % 3;
     }
 
     // --- UC3 Method Below ---
-    /**
-     * Reads an integer slot value from the user.
-     * Input: Scanner object
-     * Output: Slot number (1-9)
-     * Hint: Validation will be added in later use cases.
-     */
     static int getUserSlot() {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Enter a slot number (1-9): ");
-        int slot = scanner.nextInt(); // This grabs the number you type
+        int slot = scanner.nextInt();
         return slot;
     }
 
