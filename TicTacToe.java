@@ -3,8 +3,8 @@ import java.util.Scanner;
 
 /**
  * TicTacToe
- * UC6 places a player's symbol on the board at the given position.
- * This use case focuses on updating game state.
+ * UC7 allows the computer to make a random valid move
+ * by reusing slot conversion and validation logic.
  */
 public class TicTacToe {
 
@@ -14,48 +14,51 @@ public class TicTacToe {
     static char[][] board = new char[3][3];
 
     public static void main(String[] args) {
+        // Setup the board and assign symbols
         initializeBoard();
-        printBoard();
-        
         tossAndAssignSymbols();
         displayTossResult();
-
-        int slot = getUserSlot();
-        System.out.println("Slot entered: " + slot);
+        System.out.println("Initial Board:");
+        printBoard();
         
-        int row = getRowFromSlot(slot);
-        int col = getColFromSlot(slot);
-        System.out.println("Row: " + row);
-        System.out.println("Column: " + col);
+        System.out.println("\n--- Testing UC7: Computer Move ---");
+        // Trigger the computer's turn!
+        computerMove();
         
-        boolean valid = isValidMove(row, col);
-        System.out.println("Is move valid? " + valid);
+        // Print the board to verify the computer placed its symbol
+        System.out.println("Board after Computer's turn:");
+        printBoard();
+    }
 
-        // --- UC6: If the move is valid, place it and print the board again! ---
-        if (valid) {
-            // Figure out which symbol to place based on who won the toss
-            char currentSymbol;
-            if (isHumanTurn) {
-                currentSymbol = humanSymbol;
-            } else {
-                currentSymbol = computerSymbol;
-            }
+    // --- UC7 Method Below ---
+    /**
+     * Generates random slot values until a valid move is found,
+     * then places the computer symbol on the board.
+     */
+    static void computerMove() {
+        Random random = new Random();
+        int slot;
+        int row;
+        int col;
+        
+        System.out.println("Computer is thinking...");
+        
+        // Loop continuously until a valid empty slot is found
+        while (true) {
+            slot = random.nextInt(9) + 1; // Generates a random number from 1 to 9
+            row = getRowFromSlot(slot);
+            col = getColFromSlot(slot);
             
-            placeMove(row, col, currentSymbol);
-            System.out.println("Move placed!");
-            printBoard(); // Let's see the updated board!
-        } else {
-            System.out.println("Invalid move, cannot place symbol.");
+            // Check if this random slot is empty
+            if (isValidMove(row, col)) {
+                placeMove(row, col, computerSymbol); // Place the symbol
+                System.out.println("Computer chose slot: " + slot);
+                break; // We found a valid move, so break out of the loop!
+            }
         }
     }
 
     // --- UC6 Method Below ---
-    /**
-     * Updates the board by placing the given symbol at
-     * the specified row and column.
-     * Input: Row, Column, Symbol
-     * Hint: Assume the move is already validated.
-     */
     static void placeMove(int row, int col, char symbol) {
         board[row][col] = symbol;
     }
