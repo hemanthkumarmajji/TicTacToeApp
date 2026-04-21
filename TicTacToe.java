@@ -3,8 +3,8 @@ import java.util.Scanner;
 
 /**
  * TicTacToe
- * UC5 validates whether a move is inside the board boundaries
- * and whether the selected cell is empty.
+ * UC6 places a player's symbol on the board at the given position.
+ * This use case focuses on updating game state.
  */
 public class TicTacToe {
 
@@ -13,10 +13,6 @@ public class TicTacToe {
     static char computerSymbol;
     static char[][] board = new char[3][3];
 
-    /**
-     * Entry point of the program. Tests the validation logic
-     * using the row and column values converted from the user's slot.
-     */
     public static void main(String[] args) {
         initializeBoard();
         printBoard();
@@ -32,26 +28,46 @@ public class TicTacToe {
         System.out.println("Row: " + row);
         System.out.println("Column: " + col);
         
-        // --- UC5: Test if the move is valid ---
-        System.out.println("Is move valid? " + isValidMove(row, col));
+        boolean valid = isValidMove(row, col);
+        System.out.println("Is move valid? " + valid);
+
+        // --- UC6: If the move is valid, place it and print the board again! ---
+        if (valid) {
+            // Figure out which symbol to place based on who won the toss
+            char currentSymbol;
+            if (isHumanTurn) {
+                currentSymbol = humanSymbol;
+            } else {
+                currentSymbol = computerSymbol;
+            }
+            
+            placeMove(row, col, currentSymbol);
+            System.out.println("Move placed!");
+            printBoard(); // Let's see the updated board!
+        } else {
+            System.out.println("Invalid move, cannot place symbol.");
+        }
+    }
+
+    // --- UC6 Method Below ---
+    /**
+     * Updates the board by placing the given symbol at
+     * the specified row and column.
+     * Input: Row, Column, Symbol
+     * Hint: Assume the move is already validated.
+     */
+    static void placeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;
     }
 
     // --- UC5 Method Below ---
-    /**
-     * Checks if the given row and column are within bounds
-     * and if the target cell is empty.
-     * Input: Row, Column
-     * Output: true if valid, false otherwise.
-     */
     static boolean isValidMove(int row, int col) {
-        // 1. Check boundaries (0 to 2)
         if (row >= 0 && row <= 2 && col >= 0 && col <= 2) {
-            // 2. Check if the cell is empty
             if (board[row][col] == '-') {
                 return true;
             }
         }
-        return false; // If either condition fails, the move is invalid
+        return false;
     }
 
     // --- UC4 Methods Below ---
